@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume Builder BY UZMA</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn.active {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Page Content */
+        .page {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Form Styles */
+        .form-section {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #667eea;
+        }
+
+        .form-section h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-primary {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-secondary {
+            padding: 12px 30px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .add-btn {
+            padding: 10px 20px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #059669;
+            transform: scale(1.05);
+        }
+
+        /* Display Pages */
+        .resume-display,
+        .biodata-display {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-header {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .profile-header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-header p {
+            font-size: 20px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            color: #667eea;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .item-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .item-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .item-card h3 {
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .item-card h4 {
+            color: #667eea;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .item-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .item-card ul {
+            margin-left: 20px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-tag {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.5);
+        }
+
+        .download-section {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+        }
+
+        .download-btn {
+            padding: 15px 40px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Biodata specific styles */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-item label {
+            font-size: 13px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .info-item p {
+            font-size: 18px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .dynamic-list {
+            margin-bottom: 15px;
+        }
+
+        .dynamic-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .dynamic-item input {
+            flex: 1;
+        }
+
+        .remove-btn {
+            padding: 8px 15px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .remove-btn:hover {
+            background: #dc2626;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            nav, .download-section, .btn-primary, .btn-secondary {
+                display: none;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .profile-header h1 {
+                font-size: 28px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo"><i class="fas fa-briefcase"></i> Resume Builder By Uzma</div>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showPage('form')">
+                    <i class="fas fa-edit"></i> Create
+                </button>
+                <button class="nav-btn" onclick="showPage('resume')">
+                    <i class="fas fa-file-alt"></i> Resume
+                </button>
+                <button class="nav-btn" onclick="showPage('biodata')">
+                    <i class="fas fa-id-card"></i> Bio-Data
+                </button>
+            </div>
+        </nav>
+
+        <!-- Form Page -->
+        <div id="form" class="page active">
+            <div class="form-section">
+                <h2><i class="fas fa-user"></i> Personal Information</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="fullName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Professional Title *</label>
+                        <input type="text" id="title" placeholder="Full Stack Developer">
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="email" placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone *</label>
+                        <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                    </div>
+                    <div class="form-group">
+                        <label>Location *</label>
+                        <input type="text" id="location" placeholder="San Francisco, CA">
+                    </div>
+                    <div class="form-group">
+                        <label>LinkedIn</label>
+                        <input type="text" id="linkedin" placeholder="linkedin.com/in/johndoe">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: 20px;">
+                    <label>Professional Summary *</label>
+                    <textarea id="summary" placeholder="Brief overview of your professional background and key achievements..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2><i class="fas fa-briefcase"></i> Work Experience</h2>
+                <div id="experienceContainer"></div>
+                <button class="add-btn" onclick="addExperience()">
+                    <i class="fas fa-plus"></i> Add Experience
+                </button>
+            </div>
+
+            <div class="form-section">
+                <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                <div id="educationContainer"></div>
+                <button class="add-btn" onclick="addEducation()">
+                    <i class="fas fa-plus"></i> Add Education
+                </button>
+            </div>
+
+            <div class="form-section">
+                <h2><i class="fas fa-code"></i> Skills</h2>
+                <div class="form-group">
+                    <label>Technical Skills (comma separated)</label>
+                    <input type="text" id="technicalSkills" placeholder="JavaScript, React, Node.js, Python, SQL">
+                </div>
+                <div class="form-group" style="margin-top: 20px;">
+                    <label>Soft Skills (comma separated)</label>
+                    <input type="text" id="softSkills" placeholder="Leadership, Communication, Problem Solving">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2><i class="fas fa-info-circle"></i> Bio-Data Information</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Father's Name</label>
+                        <input type="text" id="fatherName" placeholder="James Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Mother's Name</label>
+                        <input type="text" id="motherName" placeholder="Mary Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="dob">
+                    </div>
+                    <div class="form-group">
+                        <label>Nationality</label>
+                        <input type="text" id="nationality" placeholder="American">
+                    </div>
+                    <div class="form-group">
+                        <label>Marital Status</label>
+                        <select id="maritalStatus">
+                            <option value="Single">Single</option>
+                            <option value="Married">Married</option>
+                            <option value="Divorced">Divorced</option>
+                            <option value="Widowed">Widowed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Languages (comma separated)</label>
+                        <input type="text" id="languages" placeholder="English, Spanish, French">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: 20px;">
+                    <label>Hobbies (comma separated)</label>
+                    <input type="text" id="hobbies" placeholder="Photography, Reading, Traveling">
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn-primary" onclick="saveData()">
+                    <i class="fas fa-save"></i> Save & Generate
+                </button>
+                <button class="btn-secondary" onclick="clearForm()">
+                    <i class="fas fa-trash"></i> Clear Form
+                </button>
+            </div>
+        </div>
+
+        <!-- Resume Display Page -->
+        <div id="resume" class="page">
+            <div class="resume-display" id="resumeContent">
+                <div class="profile-header">
+                    <h1 id="displayName">Your Name</h1>
+                    <p id="displayTitle">Your Title</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span id="displayEmail">email@example.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span id="displayPhone">+1 234 567 890</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="displayLocation">Location</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-user-circle"></i>
+                        Professional Summary
+                    </div>
+                    <p id="displaySummary" style="color: #666; line-height: 1.8; font-size: 16px;">
+                        Your professional summary will appear here...
+                    </p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-briefcase"></i>
+                        Work Experience
+                    </div>
+                    <div id="displayExperience"></div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-graduation-cap"></i>
+                        Education
+                    </div>
+                    <div id="displayEducation"></div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-code"></i>
+                        Skills
+                    </div>
+                    <h4 style="color: #667eea; margin-bottom: 15px;">Technical Skills</h4>
+                    <div class="skills-grid" id="displayTechnicalSkills"></div>
+                    
+                    <h4 style="color: #667eea; margin: 25px 0 15px 0;">Soft Skills</h4>
+                    <div class="skills-grid" id="displaySoftSkills"></div>
+                </div>
+
+                <div class="download-section">
+                    <h3 style="color: white; margin-bottom: 20px;">
+                        <i class="fas fa-download"></i> Download Resume
+                    </h3>
+                    <button class="download-btn" onclick="downloadResume()">
+                        <i class="fas fa-file-pdf"></i> Download as PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bio-Data Display Page -->
+        <div id="biodata" class="page">
+            <div class="biodata-display" id="biodataContent">
+                <div class="profile-header">
+                    <h1 id="bioName">Your Name</h1>
+                    <p style="font-size: 18px; opacity: 0.9;">Bio-Data</p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-user"></i>
+                        Personal Information
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Full Name</label>
+                            <p id="bioFullName">-</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Date of Birth</label>
+                            <p id="bioDOB">-</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Nationality</label>
+                            <p id="bioNationality">-</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Marital Status</label>
+                            <p id="bioMaritalStatus">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-users"></i>
+                        Family Details
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Father's Name</label>
+                            <p id="bioFatherName">-</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Mother's Name</label>
+                            <p id="bioMotherName">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-language"></i>
+                        Languages Known
+                    </div>
+                    <div class="skills-grid" id="bioLanguages"></div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-heart"></i>
+                        Hobbies & Interests
+                    </div>
+                    <div class="skills-grid" id="bioHobbies"></div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-address-card"></i>
+                        Contact Information
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Email</label>
+                            <p id="bioEmail">-</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Phone</label>
+                            <p id="bioPhone">-</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Location</label>
+                            <p id="bioLocation">-</p>
+                        </div>
+                        <div class="info-item">
+                            <label>LinkedIn</label>
+                            <p id="bioLinkedIn">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="download-section">
+                    <h3 style="color: white; margin-bottom: 20px;">
+                        <i class="fas fa-download"></i> Download Bio-Data
+                    </h3>
+                    <button class="download-btn" onclick="downloadBiodata()">
+                        <i class="fas fa-file-pdf"></i> Download as PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        // Page Navigation
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(pageName).classList.add('active');
+            event.target.classList.add('active');
+
+            // Load data when viewing resume or biodata
+            if (pageName === 'resume' || pageName === 'biodata') {
+                loadData();
+            }
+        }
+
+        let experienceCount = 0;
+        let educationCount = 0;
+
+        // Add Experience Section
+        function addExperience() {
+            experienceCount++;
+            const container = document.getElementById('experienceContainer');
+            const expDiv = document.createElement('div');
+            expDiv.className = 'item-card';
+            expDiv.id = `experience${experienceCount}`;
+            expDiv.innerHTML = `
+                <h4 style="color: #667eea; margin-bottom: 15px;">Experience ${experienceCount}</h4>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Position</label>
+                        <input type="text" class="exp-position" placeholder="Senior Developer">
+                    </div>
+                    <div class="form-group">
+                        <label>Company</label>
+                        <input type="text" class="exp-company" placeholder="Tech Corp">
+                    </div>
+                    <div class="form-group">
+                        <label>Duration</label>
+                        <input type="text" class="exp-duration" placeholder="2020 - Present">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Responsibilities (one per line)</label>
+                    <textarea class="exp-responsibilities" placeholder="- Led development team&#10;- Implemented new features&#10;- Optimized performance"></textarea>
+                </div>
+                <button class="remove-btn" onclick="removeElement('experience${experienceCount}')">
+                    <i class="fas fa-trash"></i> Remove
+                </button>
+            `;
+            container.appendChild(expDiv);
+        }
+
+        // Add Education Section
+        function addEducation() {
+            educationCount++;
+            const container = document.getElementById('educationContainer');
+            const eduDiv = document.createElement('div');
+            eduDiv.className = 'item-card';
+            eduDiv.id = `education${educationCount}`;
+            eduDiv.innerHTML = `
+                <h4 style="color: #667eea; margin-bottom: 15px;">Education ${educationCount}</h4>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Degree</label>
+                        <input type="text" class="edu-degree" placeholder="Bachelor of Science">
+                    </div>
+                    <div class="form-group">
+                        <label>Institution</label>
+                        <input type="text" class="edu-institution" placeholder="University Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Year</label>
+                        <input type="text" class="edu-year" placeholder="2015 - 2019">
+                    </div>
+                    <div class="form-group">
+                        <label>GPA/Grade</label>
+                        <input type="text" class="edu-gpa" placeholder="3.8/4.0">
+                    </div>
+                </div>
+                <button class="remove-btn" onclick="removeElement('education${educationCount}')">
+                    <i class="fas fa-trash"></i> Remove
+                </button>
+            `;
+            container.appendChild(eduDiv);
+        }
+
+        function removeElement(id) {
+            document.getElementById(id).remove();
+        }
+
+        // Save Data
+        function saveData() {
+            const data = {
+                personal: {
+                    fullName: document.getElementById('fullName').value,
+                    title: document.getElementById('title').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    location: document.getElementById('location').value,
+                    linkedin: document.getElementById('linkedin').value,
+                    summary: document.getElementById('summary').value
+                },
+                experience: [],
+                education: [],
+                skills: {
+                    technical: document.getElementById('technicalSkills').value,
+                    soft: document.getElementById('softSkills').value
+                },
+                biodata: {
+                    fatherName: document.getElementById('fatherName').value,
+                    motherName: document.getElementById('motherName').value,
+                    dob: document.getElementById('dob').value,
+                    nationality: document.getElementById('nationality').value,
+                    maritalStatus: document.getElementById('maritalStatus').value,
+                    languages: document.getElementById('languages').value,
+                    hobbies: document.getElementById('hobbies').value
+                }
+            };
+
+            // Collect experience data
+            document.querySelectorAll('#experienceContainer .item-card').forEach(card => {
+                data.experience.push({
+                    position: card.querySelector('.exp-position').value,
+                    company: card.querySelector('.exp-company').value,
+                    duration: card.querySelector('.exp-duration').value,
+                    responsibilities: card.querySelector('.exp-responsibilities').value
+                });
+            });
+
+            // Collect education data
+            document.querySelectorAll('#educationContainer .item-card').forEach(card => {
+                data.education.push({
+                    degree: card.querySelector('.edu-degree').value,
+                    institution: card.querySelector('.edu-institution').value,
+                    year: card.querySelector('.edu-year').value,
+                    gpa: card.querySelector('.edu-gpa').value
+                });
+            });
+
+            // Validate required fields
+            if (!data.personal.fullName || !data.personal.title || !data.personal.email || 
+                !data.personal.phone || !data.personal.location || !data.personal.summary) {
+                alert('Please fill all required fields marked with *');
+                return;
+            }
+
+            // Store in memory
+            window.resumeData = data;
+            
+            // Show success message
+            alert('✅ Data saved successfully! View your Resume or Bio-Data.');
+            
+            // Navigate to resume page
+            showPage('resume');
+            document.querySelectorAll('.nav-btn')[1].classList.add('active');
+        }
+
+        // Load and Display Data
+        function loadData() {
+            if (!window.resumeData) {
+                return;
+            }
+
+            const data = window.resumeData;
+
+            // Display Personal Info
+            document.getElementById('displayName').textContent = data.personal.fullName;
+            document.getElementById('displayTitle').textContent = data.personal.title;
+            document.getElementById('displayEmail').textContent = data.personal.email;
+            document.getElementById('displayPhone').textContent = data.personal.phone;
+            document.getElementById('displayLocation').textContent = data.personal.location;
+            document.getElementById('displaySummary').textContent = data.personal.summary;
+
+            // Display Experience
+            const expContainer = document.getElementById('displayExperience');
+            expContainer.innerHTML = '';
+            data.experience.forEach(exp => {
+                const responsibilities = exp.responsibilities.split('\n')
+                    .filter(r => r.trim())
+                    .map(r => `<li>${r.replace(/^[-•]\s*/, '')}</li>`)
+                    .join('');
+                
+                expContainer.innerHTML += `
+                    <div class="item-card">
+                        <h3>${exp.position}</h3>
+                        <h4>${exp.company}</h4>
+                        <p style="color: #999; margin-bottom: 15px;">${exp.duration}</p>
+                        <ul>${responsibilities}</ul>
+                    </div>
+                `;
+            });
+
+            // Display Education
+            const eduContainer = document.getElementById('displayEducation');
+            eduContainer.innerHTML = '';
+            data.education.forEach(edu => {
+                eduContainer.innerHTML += `
+                    <div class="item-card">
+                        <h3>${edu.degree}</h3>
+                        <h4>${edu.institution}</h4>
+                        <p style="color: #999;">${edu.year}</p>
+                        <p style="margin-top: 10px;"><strong>GPA:</strong> ${edu.gpa}</p>
+                    </div>
+                `;
+            });
+
+            // Display Skills
+            const techSkills = document.getElementById('displayTechnicalSkills');
+            techSkills.innerHTML = '';
+            if (data.skills.technical) {
+                data.skills.technical.split(',').forEach(skill => {
+                    techSkills.innerHTML += `<span class="skill-tag">${skill.trim()}</span>`;
+                });
+            }
+
+            const softSkills = document.getElementById('displaySoftSkills');
+            softSkills.innerHTML = '';
+            if (data.skills.soft) {
+                data.skills.soft.split(',').forEach(skill => {
+                    softSkills.innerHTML += `<span class="skill-tag">${skill.trim()}</span>`;
+                });
+            }
+
+            // Display Bio-Data
+            document.getElementById('bioName').textContent = data.personal.fullName;
+            document.getElementById('bioFullName').textContent = data.personal.fullName;
+            document.getElementById('bioDOB').textContent = data.biodata.dob || '-';
+            document.getElementById('bioNationality').textContent = data.biodata.nationality || '-';
+            document.getElementById('bioMaritalStatus').textContent = data.biodata.maritalStatus || '-';
+            document.getElementById('bioFatherName').textContent = data.biodata.fatherName || '-';
+            document.getElementById('bioMotherName').textContent = data.biodata.motherName || '-';
+            document.getElementById('bioEmail').textContent = data.personal.email;
+            document.getElementById('bioPhone').textContent = data.personal.phone;
+            document.getElementById('bioLocation').textContent = data.personal.location;
+            document.getElementById('bioLinkedIn').textContent = data.personal.linkedin || '-';
+
+            // Display Languages
+            const langContainer = document.getElementById('bioLanguages');
+            langContainer.innerHTML = '';
+            if (data.biodata.languages) {
+                data.biodata.languages.split(',').forEach(lang => {
+                    langContainer.innerHTML += `<span class="skill-tag">${lang.trim()}</span>`;
+                });
+            }
+
+            // Display Hobbies
+            const hobbiesContainer = document.getElementById('bioHobbies');
+            hobbiesContainer.innerHTML = '';
+            if (data.biodata.hobbies) {
+                data.biodata.hobbies.split(',').forEach(hobby => {
+                    hobbiesContainer.innerHTML += `<span class="skill-tag">${hobby.trim()}</span>`;
+                });
+            }
+        }
+
+        // Download Resume as PDF
+        async function downloadResume() {
+            const element = document.getElementById('resumeContent');
+            const downloadSection = element.querySelector('.download-section');
+            
+            // Hide download button temporarily
+            downloadSection.style.display = 'none';
+            
+            try {
+                const canvas = await html2canvas(element, {
+                    scale: 2,
+                    useCORS: true,
+                    logging: false,
+                    backgroundColor: '#ffffff'
+                });
+                
+                const imgData = canvas.toDataURL('image/png');
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                
+                const imgWidth = 210;
+                const pageHeight = 297;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                let heightLeft = imgHeight;
+                let position = 0;
+
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+
+                while (heightLeft >= 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+
+                const fileName = `${window.resumeData.personal.fullName.replace(/\s+/g, '_')}_Resume.pdf`;
+                pdf.save(fileName);
+            } catch (error) {
+                console.error('Error generating PDF:', error);
+                alert('Error generating PDF. Please try again.');
+            } finally {
+                downloadSection.style.display = 'block';
+            }
+        }
+
+        // Download Bio-Data as PDF
+        async function downloadBiodata() {
+            const element = document.getElementById('biodataContent');
+            const downloadSection = element.querySelector('.download-section');
+            
+            downloadSection.style.display = 'none';
+            
+            try {
+                const canvas = await html2canvas(element, {
+                    scale: 2,
+                    useCORS: true,
+                    logging: false,
+                    backgroundColor: '#ffffff'
+                });
+                
+                const imgData = canvas.toDataURL('image/png');
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                
+                const imgWidth = 210;
+                const pageHeight = 297;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                let heightLeft = imgHeight;
+                let position = 0;
+
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+
+                while (heightLeft >= 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+
+                const fileName = `${window.resumeData.personal.fullName.replace(/\s+/g, '_')}_BioData.pdf`;
+                pdf.save(fileName);
+            } catch (error) {
+                console.error('Error generating PDF:', error);
+                alert('Error generating PDF. Please try again.');
+            } finally {
+                downloadSection.style.display = 'block';
+            }
+        }
+
+        // Clear Form
+        function clearForm() {
+            if (confirm('Are you sure you want to clear all data?')) {
+                document.querySelectorAll('input, textarea, select').forEach(field => {
+                    if (field.type === 'select-one') {
+                        field.selectedIndex = 0;
+                    } else {
+                        field.value = '';
+                    }
+                });
+                document.getElementById('experienceContainer').innerHTML = '';
+                document.getElementById('educationContainer').innerHTML = '';
+                experienceCount = 0;
+                educationCount = 0;
+                window.resumeData = null;
+                alert('Form cleared successfully!');
+            }
+        }
+
+        // Initialize with one experience and education section
+        window.onload = function() {
+            addExperience();
+            addEducation();
+        };
+    </script>
+</body>
+</html>
